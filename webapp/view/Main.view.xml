@@ -1,0 +1,152 @@
+<mvc:View controllerName="com.xcaret.productsheet.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"
+    xmlns:f="sap.f" xmlns:core="sap.ui.core"
+    xmlns:fb="sap.ui.comp.filterbar"
+    height="100%">
+    <f:DynamicPage id="idDynamicPage" headerExpanded="{/headerExpanded}" 
+        toggleHeaderOnTitleClick="{/titleClickable}">
+        <!-- DynamicPage Title -->
+        <f:title>
+            <f:DynamicPageTitle id="idDynamicPageTitle">
+                <f:heading>
+                    <Title id="idHeaderTitleTitle" text="{i18n>Main_H_Title}"/>
+                </f:heading>
+
+                <f:content>
+
+                </f:content>
+                <f:actions>
+
+                </f:actions>
+                <f:navigationActions>
+
+                </f:navigationActions>
+            </f:DynamicPageTitle>
+        </f:title>
+        <!-- DynamicPage Header -->
+        <f:header>
+            <f:DynamicPageHeader id="idDynamicPageHeader">
+                <fb:FilterBar id="idFilterBar" persistencyKey="myPersKey" useToolbar="false" search="onFilterBarSearch">
+					<fb:filterGroupItems>
+						<fb:FilterGroupItem id="idIDFilterGroupItem" name="ID" label="{i18n>Main_Filter_ID}" groupName="Group" visibleInFilterBar="true">
+							<fb:control>
+								<MultiInput width="40%" id="idIDMultiInput" tokenUpdate="onMultiInputTokenUpdate" valueHelpRequest="onMultiInputIdValueHelpRequest"
+                                showSuggestion="true" suggestionItems="{JSONModel>/ProductSheets}">
+									<suggestionItems>
+										<core:Item id="idIdHojaItem" key="{JSONModel>ID_HOJA}" text="{JSONModel>ID_HOJA}"/>
+									</suggestionItems>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+                        <fb:FilterGroupItem id="idNameFilterGroupItem" name="Name" label="{i18n>Main_T_Name}" groupName="Group" visibleInFilterBar="true">
+							<fb:control>
+								<MultiInput width="40%" id="idNameMultiInput" tokenUpdate="onMultiInputTokenUpdate" valueHelpRequest="onMultiInputNameValueHelpRequest"
+                                showSuggestion="true" suggestionItems="{JSONModel>/filteredName}">
+									<suggestionItems>
+										<core:Item id="idNameItem" key="{JSONModel>NAME}" text="{JSONModel>NAME}"/>
+									</suggestionItems>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+                        <fb:FilterGroupItem id="idErnamFilterGroupItem" name="Ernam" label="{i18n>Main_T_CreatedBy}" groupName="Group" visibleInFilterBar="true">
+							<fb:control>
+								<MultiInput width="40%" id="idErnamMultiInput" tokenUpdate="onMultiInputTokenUpdate" valueHelpRequest="onMultiInputCreationValueHelpRequest"
+                                showSuggestion="true" suggestionItems="{JSONModel>/filteredCreation}">
+									<suggestionItems>
+										<core:Item id="idErnamItem" key="{JSONModel>ERNAME}" text="{JSONModel>CREATION_NAME} {JSONModel>CREATION_LNAME}"/>
+									</suggestionItems>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+                        <fb:FilterGroupItem id="idErdatFilterGroupItem" name="Erdat" label="{i18n>Main_T_CreatedAt}" groupName="Group" visibleInFilterBar="true">
+							<fb:control>
+								<DateRangeSelection id="idErdatDateRangeSelection" showCurrentDateButton="true" showFooter="true"/>
+							</fb:control>
+						</fb:FilterGroupItem>
+                        <fb:FilterGroupItem id="idMaterialFilterGroupItem" name="Material" label="Material" groupName="Group" visibleInFilterBar="true">
+							<fb:control>
+								<MultiInput width="40%" id="idMaterialMultiInput" tokenUpdate="onMultiInputTokenUpdate" valueHelpRequest="onMultiInputMaterialValueHelpRequest"
+                                showSuggestion="true" suggestionItems="{JSONModel>/Material}">
+									<suggestionItems>
+										<core:Item id="idNameMaterialItem" key="{JSONModel>MATNR}" text="{JSONModel>NAME}"/>
+									</suggestionItems>
+								</MultiInput>
+							</fb:control>
+						</fb:FilterGroupItem>
+					</fb:filterGroupItems>
+				</fb:FilterBar>
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+            <IconTabBar id="idMainIconTabBar" select="onIconTabBarSelect">
+                <items>
+                    <IconTabFilter id="idDesignSheetIconTabFilter"
+                        showAll="true" count="{viewModelCount>/filteredCount}"
+                        text="{i18n>title}" key="All" />
+				<IconTabSeparator id="idMainIconTabSeparator" />
+					<IconTabFilter id="idActiveIconTabFilter" key="Active"
+						icon="sap-icon://sys-enter-2" text="{i18n>I_H_Active_Button}"/>
+					<IconTabFilter id="idInactiveIconTabFilter" key="Inactive" icon="sap-icon://error"
+						iconColor="Negative" text="{i18n>I_H_Inactive_Description}"/>
+                </items>
+                <content>
+                    <Table id="idProductSheetsTable" sticky="HeaderToolbar,ColumnHeaders"
+                        items="{JSONModel>/ProductSheets}" class="sapFDynamicPageAlignContent"
+                        width="auto" inset="true">
+                        <headerToolbar>
+                            <Toolbar id="idToolbar">
+                                <Title id="idGeneralTitle" text="General" level="H2"/>
+                                <ToolbarSpacer id="idToolbarSpacer"/>
+                                <Button id="idCreateButton" icon="sap-icon://add"
+                                    visible="{= ${JSONModel>/RolUser/0/CREATE} === 'X' }"
+                                    text="{i18n>Main_T_CreateButton}" type="Emphasized" press="onButtonCreatePress"/>
+                            </Toolbar>
+                        </headerToolbar>
+                        <columns>
+                            <Column id="idIDColumn" width="12em">
+                                <Text text="ID" id="idIDText"/>
+                            </Column>
+                            <Column id="idStatusColumn">
+                                <Text text="{i18n>Main_T_Status}" id="idStatusText"/>
+                            </Column>
+                            <Column id="idNameColumn" minScreenWidth="Tablet" demandPopin="true">
+                                <Text text="{i18n>Main_T_Name}" id="idNameText"/>
+                            </Column>
+                            <Column id="idCreatorColumn" minScreenWidth="Tablet"
+                                    demandPopin="true" >
+                                <Text text="{i18n>Main_T_CreatedBy}" id="idCreatedByText" />
+                            </Column>
+                            <Column id="idCreatedAtColumn" minScreenWidth="Tablet"
+                                    demandPopin="true" hAlign="End">
+                                <Text text="{i18n>Main_T_CreatedAt}" id="idCreatedAtText" />
+                            </Column>
+                        </columns>
+                        <items>
+                            <ColumnListItem id="idColumnListItem" type="Navigation" press="onColumnListItemItemPress">
+                                <cells>
+                                    <ObjectIdentifier id="idId_hojaObjectIdentifier" title="{JSONModel>ID_HOJA}"/>
+                                    <!--<ObjectIdentifier id="idStatusObjectIdentifier" title="{JSONModel>STATUS_DESC}"/>-->
+                                    <ObjectStatus id="idCellStatusObjectStatus" class="sapUiTinyMargin"
+                                        text="{= ${JSONModel>STATUS} === '1' ? ${i18n>I_H_Active_Button} : ${i18n>I_H_Inactive_Description} }"
+                                        state="{= ${JSONModel>STATUS} === '1' ? 'Information' : 'Error' }" 
+                                        icon="{= ${JSONModel>STATUS} === '1' ? 'sap-icon://sys-enter-2' : 'sap-icon://error' }"/>
+                                    <ObjectIdentifier id="idNameObjectIdentifier" title="{JSONModel>NAME}"/>
+                                    <ObjectIdentifier id="idErnamObjectIdentifier" title="{JSONModel>CREATION_NAME} {JSONModel>CREATION_LNAME}"/>
+                                    <ObjectIdentifier id="idErdatObjectIdentifier" title="{JSONModel>ERDATE}"/>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </content>
+            </IconTabBar>
+        </f:content>
+        <!-- DynamicPage Footer -->
+        <f:footer>
+            <OverflowToolbar id="idOverflowToolbar">
+                <!--<ToolbarSpacer/>
+                <Button type="Accept" text="Accept"/>
+                <Button type="Reject" text="Reject"/>-->
+            </OverflowToolbar>
+        </f:footer>
+    </f:DynamicPage>
+</mvc:View>

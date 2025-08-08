@@ -1,0 +1,178 @@
+<mvc:View controllerName="com.xcaret.productsheet.controller.Item"
+	xmlns:mvc="sap.ui.core.mvc" xmlns:m="sap.m" xmlns="sap.ui.table"
+	xmlns:uxap="sap.uxap" xmlns:forms="sap.ui.layout.form" xmlns:l="sap.ui.layout"
+	displayBlock="true" height="100%" busyIndicatorDelay="0">
+	<uxap:ObjectPageLayout id="idItemObjectPageLayout" upperCaseAnchorBar="false"
+		showTitleInHeaderContent="true" headerContentPinned="true" showFooter="{= ${JSONModel>/View/Footer} }">
+		<uxap:headerTitle>
+			<!--<uxap:ObjectPageHeader id="idItemObjectPageHeader" objectTitle="{i18n>I_H_Title_Creation}"/>-->
+			<uxap:ObjectPageDynamicHeaderTitle id="idObjectPageDynamicHeaderTitle">
+				<uxap:expandedHeading>
+					<m:VBox id="idTitleVBox">
+						<m:Title id="idItemTitle" wrapping="true" class="sapUiTinyMargin"
+							text="{= ${JSONModel>/View/DocumentType} === 'New' ? ${i18n>I_H_Title_Creation} : ${JSONModel>/ProductSheet/ID_HOJA} }"/>
+						<m:ObjectStatus id="idTitleStatusObjectStatus" title="{i18n>I_H_Status}" class="sapUiTinyMargin"
+							text="{= ${JSONModel>/ProductSheet/STATUS} === '1' ? ${i18n>I_H_Active_Button} : ${i18n>I_H_Inactive_Description} }"
+							state="{= ${JSONModel>/ProductSheet/STATUS} === '1' ? 'Information' : 'Error' }" 
+							icon="{= ${JSONModel>/ProductSheet/STATUS} === '1' ? 'sap-icon://sys-enter-2' : 'sap-icon://error' }"
+							visible="{= ${JSONModel>/View/Visible} }"/>
+					</m:VBox>
+				</uxap:expandedHeading>
+				<uxap:actions>
+					<m:Button id="idActiveHeaderButton" enabled="{JSONModel>/View/Enabled}" press="onButtonChangeStatusPress"
+						text="{= ${JSONModel>/ProductSheet/STATUS} === '1' ? ${i18n>I_H_Inactive_Button} : ${i18n>I_H_Active_Button} }"
+						type="{= ${JSONModel>/ProductSheet/STATUS} === '1' ? 'Reject' : 'Accept' }"
+						visible="{= ${JSONModel>/RolUser/0/EDIT} === 'X' &amp;&amp; ${JSONModel>/View/Visible} }"/>
+					<m:Button text="{i18n>I_H_Save_Button}" id="idCreateHeaderButton"
+						type="Emphasized" press="onButtonSavePress" enabled="{JSONModel>/SaveButton/Enabled}"
+						visible="{= ${JSONModel>/RolUser/0/CREATE} === 'X' || ${JSONModel>/RolUser/0/EDIT} === 'X'}"/>
+					<m:Button text="{i18n>I_H_Edit_Button}" id="idEditHeaderButton"
+						type="Transparent" press="onButtonEditPress" enabled="{JSONModel>/EditButton/Enabled}"
+						visible="{= ${JSONModel>/RolUser/0/EDIT} === 'X' &amp;&amp; ${JSONModel>/View/Visible} }"/>
+				</uxap:actions>
+			</uxap:ObjectPageDynamicHeaderTitle>
+		</uxap:headerTitle>
+		<uxap:headerContent>
+			<!--<m:ObjectAttribute title="" text="{i18n>I_H_Title_Creation}"/>-->
+		</uxap:headerContent>
+		<uxap:sections>
+			<uxap:ObjectPageSection id="idItemGeneralObjectPageSection" titleUppercase="false">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection id="idItemGeneralObjectPageSubSection" title="{i18n>I_C_Subsection_Title_General}">
+						<uxap:blocks>
+							<forms:SimpleForm id="idGeneralSimpleForm" editable="true" layout="ResponsiveGridLayout"	title="General"
+								labelSpanXL="3" labelSpanL="3" labelSpanM="3" adjustLabelSpan="false"
+								emptySpanXL="4" emptySpanL="4" emptySpanM="4" 
+								columnsXL="1" columnsL="1" singleContainerFullSize="false">
+								<m:Label id="idDescriptionLabel" text="{i18n>I_C_Input_Description}"/>
+								<m:Input id="idNameInput" value="{JSONModel>/ProductSheet/NAME}"
+									enabled="{JSONModel>/View/Enabled}" liveChange="onNameInputLiveChange"/>
+							</forms:SimpleForm>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<uxap:ObjectPageSection id="idItemMaterialListObjectPageSection" titleUppercase="false">
+				<uxap:subSections>
+					<uxap:ObjectPageSubSection id="idMaterialListObjectPageSubSection" title="{i18n>I_C_Subsection_Title_Product_List}">
+						<uxap:blocks>
+							<m:Table id="idMaterialListTable" width="auto" autoPopinMode="true"
+								items="{ path: 'JSONModel>/MaterialList' }" inset="true" sticky="ColumnHeaders" alternateRowColors="true" contextualWidth="Auto"
+								growing="true" growingScrollToLoad="true">
+								<m:headerToolbar>
+									<m:OverflowToolbar id="idTableOverflowToolbar">
+										<m:Title id="idDetailTitle" text="{i18n>I_C_Table_Detail}" />
+										<m:ToolbarSpacer id="idTableHeaderToolbarSpacer" />
+										<m:Button id="idMaterialReferenceButton" text="{i18n>I_C_Table_Button_Material_Reference}" 
+											enabled="{JSONModel>/View/Enabled}" type="Emphasized"
+											press="onButtonMaterialReferencePress"/>
+									</m:OverflowToolbar>
+								</m:headerToolbar>
+								<m:columns>
+									<m:Column id="idItemColumn" width="3rem" hAlign="Left" importance="High">
+										<m:Text id="idItemText" text="{i18n>I_Table_Item}"/>
+									</m:Column>
+									<m:Column id="idImageColumn" width="5rem" hAlign="Center" importance="High">
+										<m:Text id="idImageText" text="{i18n>I_Table_Image}"/>
+									</m:Column>
+									<m:Column id="idMaterialColumn" width="8rem" hAlign="Center" importance="Medium">
+										<m:Text id="idMaterialText" text="{i18n>I_Table_Material}"/>
+									</m:Column>
+									<m:Column id="idQuantityColumn" width="4rem" hAlign="Center" importance="Medium">
+										<m:Text id="idQuantityText" text="{i18n>I_Table_Quantity}"/>
+									</m:Column>
+									<m:Column id="idGenInfoColumn" width="9rem" hAlign="Center" 
+										importance="Low">
+										<m:Text id="idGeneralInformationText" text="{i18n>I_Table_GeneralInfo}"/>
+									</m:Column>
+									<m:Column id="idAddInfoColumn" width="8rem" hAlign="Center" 
+										importance="Low">
+										<m:Text id="idAdditionalInformationText" text="{i18n>I_Table_AdditionalInfo}"/>
+									</m:Column>
+									<m:Column id="idStatusItemColumn" width="5rem" hAlign="Center" 
+										popinDisplay="Inline" importance="High">
+										<m:Text id="idStatusItemText" text="{i18n>I_Table_Status}"/>
+									</m:Column>
+								</m:columns>
+
+								<m:items>
+									<m:ColumnListItem id="idTableColumnListItem" vAlign="Middle" type="Navigation" press="onColumnListItemPress">
+										<m:cells>
+											<m:ObjectIdentifier id="idItemObjectIdentifier" title="{JSONModel>POSNR}"/>
+											<m:VBox id="idMaterialVBox"><m:Image id="idMaterialImage" src="{JSONModel>IMAGE}" width="auto" height="80px"/></m:VBox>
+											<m:ObjectIdentifier id="idMatnrObjectIdentifier" title="{JSONModel>MAT_NAME}" text="{JSONModel>MATNR}"/>
+											<m:Input id="idMengeInput" value="{JSONModel>MENGE}" enabled="{JSONModel>/View/Enabled}"></m:Input>
+											<m:VBox id="idGeneralInfoVBox">
+												<m:HBox id="idBrandHBox">
+													<m:Label id="idBrandLabel" design="Bold" text="{i18n>I_Table_Brand}:"/>
+													<!--<m:Title id="idBrandTitle" level="H6" text="{i18n>I_Table_Brand}:" />-->
+													<m:Text id="idBrandText" renderWhitespace="true" text=" {JSONModel>BRA_DESC}"/>
+												</m:HBox>
+												<m:HBox id="idModelHBox">
+													<m:Label id="idModelLabel" design="Bold" text="{i18n>I_Table_Model}:"/>
+													<!--<m:Title id="idModelTitle" level="H6" text="{i18n>I_Table_Model}:" />-->
+													<m:Text id="idModelText" renderWhitespace="true" text=" {JSONModel>MOD_DESC}"/>
+												</m:HBox>
+												<m:HBox id="idDimensionHBox">
+													<m:Label id="idDimensionLabel" design="Bold" text="{i18n>I_Table_Dimensions}:"/>
+													<!--<m:Title id="idDimensionTitle" level="H6" text="{i18n>I_Table_Dimensions}:" />-->
+													<m:Text id="idDimensionText" renderWhitespace="true" text=" {JSONModel>MAT_DIMS}"/>
+												</m:HBox>
+												<m:HBox id="idCategoryHBox">
+													<m:Label id="idCategoryLabel" design="Bold" text="{i18n>I_Table_Category}:"/>
+													<!--<m:Title id="idCategoryTitle" level="H6" text="{i18n>I_Table_Category}:" />-->
+													<m:Text id="idCategoryText" renderWhitespace="true" text=" {JSONModel>CAT_DESC}"/>
+												</m:HBox>
+												<m:HBox id="idFamilyHBox">
+													<m:Label id="idFamilyLabel" design="Bold" text="{i18n>I_Table_Family}:"/>
+													<!--<m:Title id="idFamilyTitle" level="H6" text="{i18n>I_Table_Family}:" />-->
+													<m:Text id="idFamilyText" renderWhitespace="true" text=" {JSONModel>FAM_DESC}"/>
+												</m:HBox>
+											</m:VBox>
+											<m:VBox id="idAddInformationVBox">
+												<m:HBox id="idFixAssetHBox" alignItems="Center">
+													<m:Label id="idFixAssetLabel" design="Bold" text="{i18n>I_Table_Fix_Asset}:"/>
+													<m:Switch id="idMatActFijSwitch" state="{= ${JSONModel>MAT_ACT_FIJ} === 'X' }" enabled="false"/>
+												</m:HBox>
+												<m:HBox id="idStandHBox" alignItems="Center">
+													<m:Label id="idStandLabel" design="Bold" text="{i18n>I_Table_Standard}:"/>
+													<m:Switch id="idMatStandSwitch" state="{= ${JSONModel>MAT_STAND} === 'X' }" enabled="false"/>
+												</m:HBox>
+												<m:HBox id="idPatrHBox" alignItems="Center">
+													<m:Label id="idPatrLabel" design="Bold" text="{i18n>I_Table_Patr}:"/>
+													<m:Switch id="idMatOPatrSwitch" state="{= ${JSONModel>MAT_PATR} === 'X' }" enabled="false"/>
+												</m:HBox>
+											</m:VBox>
+											<!--<m:ObjectStatus id="idStatusObjectStatus" class="sapUiTinyMargin" 
+												text="{= ${JSONModel>STATUSP} === '1' ? ${i18n>I_Table_Active1} : ${i18n>I_Table_Eliminated2} }"
+												state="{= ${JSONModel>STATUSP} === '1' ? 'Information' : 'Error' }" 
+												icon="{= ${JSONModel>STATUSP} === '1' ? 'sap-icon://sys-enter-2' : 'sap-icon://error' }"/>-->
+												<m:Button id="idStatusButton" press="onButtonStatusPress" enabled="{JSONModel>/View/Enabled}"
+													text="{= ${JSONModel>STATUSP} === '1' ? ${i18n>I_Table_Active1} : ${i18n>I_Table_Eliminated2} }"
+													type="{= ${JSONModel>STATUSP} === '1' ? 'Accept' : 'Reject' }"/>
+										</m:cells>
+									</m:ColumnListItem>
+								</m:items>
+							</m:Table>
+						</uxap:blocks>
+					</uxap:ObjectPageSubSection>
+				</uxap:subSections>
+			</uxap:ObjectPageSection>
+		</uxap:sections>
+		<uxap:footer>
+			<m:OverflowToolbar id="idFooterOverflowToolbar">
+				<l:VerticalLayout id="idVerticalLayout"
+					width="100%">
+					<l:content>
+						<m:MessageStrip id="idTextMessageStrip"
+							text="{JSONModel>/MessageStrip/Text}"
+							showIcon="true"
+							customIcon="sap-icon://locked">
+						</m:MessageStrip>
+					</l:content>
+				</l:VerticalLayout>
+			</m:OverflowToolbar>
+		</uxap:footer>
+	</uxap:ObjectPageLayout>
+</mvc:View>
